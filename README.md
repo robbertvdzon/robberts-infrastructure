@@ -47,6 +47,7 @@ scripts/
 
 ## Snel starten
 
+- **MacBook-server bereiken of de Agent Runtime-worker bijwerken?** Zie [SSH-toegang](docs/access-and-credentials.md#macbook-server-via-ssh).
 - **Cluster opnieuw opbouwen (volledig, met alle uitleg)?** Begin bij [docs/disaster-recovery-playbook.md](docs/disaster-recovery-playbook.md).
 - **Eerst backuppen?** Altijd — zie [docs/backup-and-restore.md](docs/backup-and-restore.md), en run
   `./scripts/backup/backup-all.sh` vóórdat je wat dan ook riskants doet.

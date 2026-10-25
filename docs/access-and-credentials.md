@@ -183,3 +183,85 @@ niet, bij lek/rotatie verwijder je de `sf-preview-cleanup-token` Secret,
 laat ArgoCD 'm herscheppen (of `oc apply -f
 manifests/root-app/apps/sf-preview-cleanup-rbac.yaml`), en herbouw het
 bestand met het recept hierboven.
+
+## MacBook-server via SSH
+
+De Agent Runtime-worker `robbert-macbook-server` draait op de aparte MacBook-server.
+Robbert gebruikt hiervoor `ssh robbert@192.168.178.152` op het thuisnetwerk.
+De OpenShift-server en de MacBook-worker worden afzonderlijk bijgewerkt: een push naar
+Agent Runtime bouwt images en rolt de centrale server via GitOps uit, maar vervangt niet
+automatisch de lokale worker-JAR of `properties.env` op deze MacBook.
+
+### Wachtwoordloze toegang vanaf Robberts werk-MacBook
+
+Op 25 oktober 2026 is op de werk-MacBook een aparte Ed25519-sleutel voorbereid:
+`~/.ssh/macbook-server`, met de publieke helft `~/.ssh/macbook-server.pub`.
+De private sleutel staat uitsluitend lokaal, met mode 0600 en zonder passphrase voor
+onbeheerde SSH-verbindingen vanaf dit gebruikersaccount. Kopieer hem nooit naar Git,
+agentjobs of artifacts. Op een andere laptop hoort een eigen sleutel.
+
+Deze lokale instelling in `~/.ssh/config` laat zowel de alias als het directe IP dezelfde
+sleutel gebruiken:
+
+```sshconfig
+Host macbook-server 192.168.178.152
+    HostName 192.168.178.152
+    User robbert
+    IdentityFile ~/.ssh/macbook-server
+    IdentitiesOnly yes
+```
+
+De server accepteerde op dat moment de bestaande sleutels nog niet. Robbert installeert de
+nieuwe publieke sleutel eenmalig met dit commando op de werk-MacBook:
+
+```bash
+ssh-copy-id -i ~/.ssh/macbook-server.pub robbert@192.168.178.152
+```
+
+Voer het serverwachtwoord alleen in de lokale terminal in, nooit in een chat of bestand.
+Controleer bij een nieuwe hostkeyvraag eerst de fingerprint via de server zelf. `ssh-copy-id`
+voegt de publieke sleutel toe aan `~/.ssh/authorized_keys` op de server; het vervangt niet
+de bestaande sleutels en schakelt wachtwoordlogin niet uit.
+
+Daarna moet deze controle zonder wachtwoordprompt slagen:
+
+```bash
+ssh -o BatchMode=yes -o ConnectTimeout=8 macbook-server 'hostname; sw_vers -productVersion'
+```
+
+Zolang deze controle niet geslaagd is, geldt de toegang als voorbereid, niet als geverifieerd.
+Gebruik voor agentonderzoek `BatchMode=yes`, zodat een ontbrekende sleutel niet ongemerkt
+op een wachtwoordprompt blijft hangen. Agents mogen geen wachtwoorden opvragen in chat.
+
+### Agent Runtime-worker controleren en bijwerken
+
+Verifieer na inloggen eerst de hostname en de werkelijke locatie van de `agent-runtime`-
+checkout; het pad op de werk-MacBook bewijst niet het pad op de server. Controleer branch,
+commit, lokale wijzigingen en actieve jobs voordat je de worker bijwerkt. Lees credential-
+bestanden uitsluitend programmatisch als dat nodig is en toon nooit hun waarden.
+
+De Agent Runtime-README beschrijft bouwen en installeren met Java 21 en
+`deploy/macos/install-worker-launch-agent.sh`. De installer herstart de worker. Installeer
+na afronding van actieve jobs, tenzij Robbert onderbreken voor de betreffende taak autoriseert.
+Voor Mistral zijn op deze server `AR_MISTRAL_API_KEY` (de Vibe-abonnementskey) en
+`AR_MISTRAL_MODELS=glm-5-3` in het owner-only `properties.env` nodig. Een lokale key op de
+werk-MacBook configureert de server niet automatisch.
+
+SSH-toegang geeft geen impliciete toestemming om productieapplicatiedata te wijzigen of
+productie-logincredentials aan automatische Agent Runtime-tests mee te geven. De bestaande
+afspraken voor read-only productieonderzoek blijven gelden.
+
+### Geverifieerd op 25 oktober 2026
+
+Wachtwoordloze toegang vanaf de werk-MacBook is bevestigd met `BatchMode=yes`.
+De server meldt hostname `Macbook-server.local`; de workercheckout staat op
+`/Users/robbert/git/agent-runtime`. De LaunchAgent heet
+`nl.vdzon.agent-runtime.worker` en registreert worker-ID `robbert-macbook-server`.
+Java 21 staat onder `/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home`;
+Maven is `/opt/homebrew/bin/mvn`. Een niet-interactieve SSH-shell had `rg` niet in PATH;
+gebruik daar beschikbare standaardtools of stel PATH expliciet in.
+
+Voor de Mistral-integratie is de checkout bijgewerkt tot release `d61ea19` (met
+release-pin `df5081c`) en is de worker gebouwd. De bestaande Vibe-abonnementskey
+is via de versleutelde SSH-verbinding rechtstreeks in het lokale 0600-configbestand
+geplaatst; hij staat niet in Git of deze documentatie.
