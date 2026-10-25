@@ -265,3 +265,9 @@ Voor de Mistral-integratie is de checkout bijgewerkt tot release `d61ea19` (met
 release-pin `df5081c`) en is de worker gebouwd. De bestaande Vibe-abonnementskey
 is via de versleutelde SSH-verbinding rechtstreeks in het lokale 0600-configbestand
 geplaatst; hij staat niet in Git of deze documentatie.
+
+De bijgewerkte worker is daarna via de LaunchAgent herstart en biedt aantoonbaar
+`mistral/glm-5-3/SUBSCRIPTION/STRUCTURED_GENERATION` aan. Een synthetische proef met
+het gepubliceerde execution-image op de MacBook-server gaf exit 0, het schema-geldige
+resultaat `{"ok":true}` en volledige usage voor één modelaanroep. Er is daarbij geen
+productiezoekopdracht of productieapplicatielogin gebruikt.
