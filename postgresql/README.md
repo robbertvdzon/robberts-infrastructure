@@ -16,6 +16,7 @@ uitgevoerd met toestemming voor downtime, zonder observatieperiode van 24–48 u
 | PVDD | `pvdd_prod` | `pvdd_acc` |
 | Software Factory | `sf_prod`, schema `software_factory` | — |
 | Mace Club Heemskerk | `mch_prod` | — |
+| Facturatie | `fact_prod` | — |
 
 - Productie: `postgres.postgres-production.svc:5432`, PVC `postgres-data`, 20 GiB.
 - Non-production: `postgres.postgres-nonproduction.svc:5432`, PVC 10 GiB.

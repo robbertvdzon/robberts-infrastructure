@@ -1,0 +1,34 @@
+# Prod-Application voor facturatie (facturen bijhouden, vervanger van Rompslomp).
+# De deploy-manifesten (met CI-gebumpte image-tags) staan in de facturatie-repo
+# zelf, zie spec.source hieronder — zelfde patroon als robberts-assistent.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: facturatie
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/robbertvdzon/facturatie.git
+    targetRevision: main
+    path: deploy/base
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: facturatie
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+    managedNamespaceMetadata:
+      labels:
+        argocd.argoproj.io/managed-by: argocd
+    retry:
+      limit: 5
+      backoff:
+        duration: 10s
+        factor: 2
+        maxDuration: 5m
