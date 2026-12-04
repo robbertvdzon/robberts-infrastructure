@@ -1,9 +1,4 @@
-# Standing acceptatieomgeving voor hkh: altijd bereikbaar, zonder login, met geseede demodata
-# (deploy/overlays/acceptance in de hkh-repo). In tegenstelling tot hkh-applicationset.yaml (per-PR,
-# tijdelijk) is dit één vaste Application die main volgt. Productie zelf wordt nog handmatig via
-# hkh/deploy/argocd/application.yaml toegepast; deze acceptance-Application staat bewust wel hier
-# (git-tracked, automatisch gesynchroniseerd door de app-of-apps root) zodat er geen handmatige
-# oc apply-stap bij komt.
+# HTML-website voor de HKH-demo met de eigen acceptatiedatabase.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -18,8 +13,8 @@ spec:
   project: default
   source:
     repoURL: https://github.com/robbertvdzon/hkh.git
-    targetRevision: main
-    path: deploy/overlays/acceptance
+    targetRevision: feature/html-website
+    path: deploy/overlays/html-acceptance
   destination:
     server: https://kubernetes.default.svc
     namespace: hkh-acceptance
