@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "gitRoot": "~/git",
   "defaultHost": "macbook-server",
   "projects": {
@@ -10,6 +10,10 @@
         "CLAUDE.md",
         "README.md",
         "docs"
+      ],
+      "namespaces": [
+        "agent-runtime",
+        "agent-runtime-acceptance"
       ]
     },
     "backup": {
@@ -24,6 +28,9 @@
       "directory": "facturatie",
       "documentation": [
         "README.md"
+      ],
+      "namespaces": [
+        "facturatie"
       ]
     },
     "hkh": {
@@ -32,6 +39,10 @@
       "documentation": [
         "README.md",
         "docs"
+      ],
+      "namespaces": [
+        "hkh",
+        "hkh-acceptance"
       ]
     },
     "hkh-autopilot": {
@@ -40,6 +51,10 @@
       "documentation": [
         "README.md",
         "docs"
+      ],
+      "namespaces": [
+        "hkh-autopilot",
+        "hkh-autopilot-acceptance"
       ]
     },
     "hkh-workflow": {
@@ -50,6 +65,9 @@
         "CLAUDE.md",
         "README.md",
         "docs"
+      ],
+      "namespaces": [
+        "hkh"
       ]
     },
     "invest": {
@@ -78,6 +96,9 @@
       "documentation": [
         "README.md",
         "docs"
+      ],
+      "namespaces": [
+        "personal-news-feed"
       ]
     },
     "product-factory": {
@@ -87,6 +108,10 @@
         "AGENTS.md",
         "README.md",
         "docs"
+      ],
+      "namespaces": [
+        "product-factory",
+        "product-factory-acceptance"
       ]
     },
     "pvdd": {
@@ -95,6 +120,10 @@
       "documentation": [
         "README.md",
         "docs"
+      ],
+      "namespaces": [
+        "pvdd",
+        "pvdd-acceptance"
       ]
     },
     "robberts-assistent": {
@@ -116,6 +145,15 @@
       "documentation": [
         "README.md",
         "docs"
+      ],
+      "namespaces": [
+        "argocd",
+        "home-assistant",
+        "postgres-production",
+        "postgres-nonproduction",
+        "reloader",
+        "node-metrics",
+        "smb-timemachine"
       ]
     },
     "softwarefactory": {
@@ -124,6 +162,9 @@
       "documentation": [
         "README.md",
         "docs"
+      ],
+      "namespaces": [
+        "software-factory"
       ]
     },
     "tc": {
@@ -138,5 +179,6 @@
       "directory": "telefoonhouder",
       "documentation": []
     }
-  }
+  },
+  "verifiedAt": "2026-12-05"
 }
