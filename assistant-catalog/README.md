@@ -5,21 +5,27 @@ catalogus is het startpunt voor ChatGPT, robberts-assistent, Codex en Claude:
 projectalias, repository, documentatie en waar geverifieerd de namespace/website.
 Het bestand bevat geen credentials en verleent zelf geen toegangsrechten.
 
-Het volledige ontwerp en de implementatie-/MCP-overdracht staan in
-`robberts-assistent/docs/assistent-platform-plan.md` en
-`robberts-assistent/docs/mcp-overdracht.md`, op de werkbranch
-`ai/assistent-platform-wip` van die repository.
+Het actuele ontwerp staat in `robberts-assistent/docs/bediening-en-native-sessies-2026-12-05.md`,
+met de bouw-/aansluitstatus in `docs/directe-mcp-voortgang.md` van die repo.
 
-## Huidige grenzen
+## Verspreiding
 
-- De catalogus is nog geen complete, live geverifieerde infrastructuurinventaris.
-- De backend heeft een eerste kopie in `src/main/resources/assistant-catalog.json`.
-  Automatische synchronisatie/versiecontrole moet nog worden toegevoegd. Bij een
-  wijziging moeten bron en kopie voorlopig samen bijgewerkt worden.
-- De instructieverwijzingen in `~/git/AGENTS.md` en `~/git/CLAUDE.md` zijn nog niet
-  geïnstalleerd. De catalogus is nog niet op de MacBook-server uitgerold.
-- Projectcode op de MacBook-server moet nog worden gecloned; daar stonden bij
-  inspectie vooral bestaande tuinprojecten en Agent Runtime.
+- Catalogus v2 bevat op 5 december 2026 geverifieerde project-/namespacekoppelingen. Het is
+  geen onbeperkte toegangsgrant: echte RBAC en doelappauthenticatie blijven apart.
+- `sync_backend.py --check` vergelijkt de volledige backendkopie en de beperkte GitHub-repolijst
+  van Software Factory. Zonder `--check` werkt het script beide kopieën bij. Commit wijzigingen
+  in de betrokken repositories samen; scripts lezen of schrijven geen credentials.
+- `AGENTS.template.md` bevat de stabiele verwijzing naar deze centrale bron en de persoonlijke
+  productieafspraken. `install_root_instructions.py --root ~/git --apply` installeert `AGENTS.md`
+  en `CLAUDE.md` alleen als ze ontbreken. Bestaande afwijkende instructies worden nooit overschreven.
+- De rootinstructies zijn op de werklaptop geïnstalleerd. Op de MacBook-server zijn alle zestien
+  catalogusrepositories gekloond of bestaande checkouts ongewijzigd behouden. Installatie van
+  dezelfde roottemplate op de server volgt via dit script; geen secrets of lokale gebruikers-
+  wijzigingen worden tussen computers gekopieerd. Git-main is de gepubliceerde codebasis;
+  een lokale on-gecommitte wijziging op een andere laptop is geen gedeelde toestand.
+- Native sessies op de server starten via de zelfstandige mTLS REST-adapter in Agent Runtime
+  (`native-sessions/README.md`), buiten de bestaande Runtime-jobdienst. Voor persoonlijke
+  gegevens gebruikt ChatGPT de gerichte OAuth-MCP-tools van de assistent, zonder codeagentrouter.
 
 ## Desktop Commander op de MacBook-server
 
