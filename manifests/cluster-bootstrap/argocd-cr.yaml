@@ -18,3 +18,29 @@ spec:
   server:
     route:
       enabled: true
+  localUsers:
+    - name: robberts-assistent
+      apiKey: true
+      login: false
+      enabled: true
+      autoRenewToken: true
+      tokenLifetime: 168h
+  rbac:
+    policy: |-
+      p, role:robberts-assistent-sync, applications, sync, default/robberts-assistent, allow
+      p, role:robberts-assistent-sync, applications, sync, default/maceclubheemskerk, allow
+      p, role:robberts-assistent-sync, applications, sync, default/hkh, allow
+      p, role:robberts-assistent-sync, applications, sync, default/hkh-autopilot, allow
+      p, role:robberts-assistent-sync, applications, sync, default/personal-news-feed, allow
+      p, role:robberts-assistent-sync, applications, sync, default/product-factory, allow
+      p, role:robberts-assistent-sync, applications, sync, default/pvdd, allow
+      p, role:robberts-assistent-sync, applications, sync, default/software-factory, allow
+      p, role:robberts-assistent-sync, applications, sync, default/facturatie, allow
+      p, role:robberts-assistent-sync, applications, sync, default/home-assistant, allow
+      p, role:robberts-assistent-sync, applications, sync, default/agent-runtime, allow
+      p, role:robberts-assistent-sync, applications, sync, default/hkh-acceptance, allow
+      p, role:robberts-assistent-sync, applications, sync, default/hkh-autopilot-acceptance, allow
+      p, role:robberts-assistent-sync, applications, sync, default/product-factory-acceptance, allow
+      p, role:robberts-assistent-sync, applications, sync, default/pvdd-acceptance, allow
+      p, role:robberts-assistent-sync, applications, sync, default/agent-runtime-acceptance, allow
+      g, robberts-assistent, role:robberts-assistent-sync

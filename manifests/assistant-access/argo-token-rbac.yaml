@@ -1,0 +1,25 @@
+# Alleen het automatisch roterende API-token van de eigen Argo-servicegebruiker.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: robberts-assistent-own-argo-token
+  namespace: argocd
+rules:
+  - apiGroups: [""]
+    resources: [secrets]
+    resourceNames: [robberts-assistent-local-user]
+    verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: robberts-assistent-own-argo-token
+  namespace: argocd
+subjects:
+  - kind: ServiceAccount
+    name: robberts-assistent-backend
+    namespace: robberts-assistent
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: robberts-assistent-own-argo-token
