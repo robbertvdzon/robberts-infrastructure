@@ -9,7 +9,7 @@ De assistentbackend gebruikt haar eigen ServiceAccount; de brede `claude-agent`-
 wordt niet hergebruikt. Alleen get/list op pods, logs, events, services, PVC's,
 deployments, statefulsets, daemonsets, replicasets, jobs en cronjobs in de genoemde
 namespaces. Geen secrets, ConfigMaps, exec, port-forward, writes of nieuwe previews.
-De bestaande cluster-healthrol blijft alleen clusterversions/clusteroperators lezen.
+Een afzonderlijke clusterrol leest uitsluitend namespacemetadata. De bestaande cluster-healthrol blijft alleen clusterversions/clusteroperators lezen.
 
 De modelgerichte leeslaag geeft een beperkter resultaat dan Kubernetes zelf: status,
 namen, images en begrensde logs, geen resource-specs/environment/command arguments.

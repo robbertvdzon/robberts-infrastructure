@@ -7,3 +7,4 @@ resources:
   - ingress-ca.yaml
   - workloads-role.yaml
   - workloads-bindings.yaml
+  - namespace-metadata.yaml
