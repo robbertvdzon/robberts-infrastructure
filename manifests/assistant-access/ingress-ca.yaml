@@ -1,0 +1,27 @@
+# Publiek CA-certificaat; bevat geen private sleutel.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: assistant-internal-api-ca
+  namespace: robberts-assistent
+data:
+  ca.pem: |
+    -----BEGIN CERTIFICATE-----
+    MIIDDDCCAfSgAwIBAgIBATANBgkqhkiG9w0BAQsFADAmMSQwIgYDVQQDDBtpbmdy
+    ZXNzLW9wZXJhdG9yQDE3ODQwNTg5MjQwHhcNMjYwNzE0MTk1NTIzWhcNMjgwNzEz
+    MTk1NTI0WjAmMSQwIgYDVQQDDBtpbmdyZXNzLW9wZXJhdG9yQDE3ODQwNTg5MjQw
+    ggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDJ3YBROSe4OWbcuHuwca8n
+    6HKONW0pRH5eynTE3T1TEqQMIeEa59mrfb64FQLhgQ0A2zY+jGCqOLcuRAM9RXkR
+    36s4VmnAqizFJrx6QnzDL0r3dT8rPFK8w7NGM5ZoPhFiBjCdXU3U+jnXJkHN4d5S
+    zzH8TQVN1aDN+b0IZHVLH3agKMMhM+EuHVGyhVpQgBrqmjPOGnKJGZGP34p2mDZf
+    4bbQPybnW/3R0TJv642QM96MCviRAjAFxcIHCXP8Qq6IWWcDUwFsK8A00lD+Pgvr
+    ThyPgbtzM9OyEOmdExhDzsHw3HNdwWxNjYIqCN1qsSeNNwBGqix8YZr9pkWMRVXj
+    AgMBAAGjRTBDMA4GA1UdDwEB/wQEAwICpDASBgNVHRMBAf8ECDAGAQH/AgEAMB0G
+    A1UdDgQWBBSubP+/v90RGZ5qQOx1+09Ptp+grTANBgkqhkiG9w0BAQsFAAOCAQEA
+    o0mbJtjdVOdTodRdhtdwFnuRGMj8Nbj5sggmAFY+mMnaw2osYFs0rx1c8OhznafJ
+    OX0Ayde+ZaVZJmIYms5vKERMEVnI0o206hXtbvBa1gwc4UWalyR3So153ZG75wjO
+    MdpEJn6TA94uJM9+J42IRhhDRt3oySmpaUFjo+4VIWnV0/z3HF11vfXAvmhEnDTL
+    uecNVg+trp6ggsz++LIwEIvDxj4i7W7I8lcSM7l00J9Yayuaqeak1tpv6UjwT8sK
+    786Kqa3OIOO4bw0qJ5+4BXe1O+UfYHINSeG54EUMvdIs/nIsjoZT69r52PRYzklY
+    Pc6oagU8ZwcCn9s1ZpI3RQ==
+    -----END CERTIFICATE-----

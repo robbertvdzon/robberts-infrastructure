@@ -1,0 +1,184 @@
+{
+  "version": 2,
+  "gitRoot": "~/git",
+  "defaultHost": "macbook-server",
+  "projects": {
+    "agent-runtime": {
+      "repository": "robbertvdzon/agent-runtime",
+      "directory": "agent-runtime",
+      "documentation": [
+        "CLAUDE.md",
+        "README.md",
+        "docs"
+      ],
+      "namespaces": [
+        "agent-runtime",
+        "agent-runtime-acceptance"
+      ]
+    },
+    "backup": {
+      "repository": "robbertvdzon/backup",
+      "directory": "backup",
+      "documentation": [
+        "README.md"
+      ]
+    },
+    "facturatie": {
+      "repository": "robbertvdzon/facturatie",
+      "directory": "facturatie",
+      "documentation": [
+        "README.md"
+      ],
+      "namespaces": [
+        "facturatie"
+      ]
+    },
+    "hkh": {
+      "repository": "robbertvdzon/hkh",
+      "directory": "hkh",
+      "documentation": [
+        "README.md",
+        "docs"
+      ],
+      "namespaces": [
+        "hkh",
+        "hkh-acceptance"
+      ]
+    },
+    "hkh-autopilot": {
+      "repository": "robbertvdzon/hkh-autopilot",
+      "directory": "hkh-autopilot",
+      "documentation": [
+        "README.md",
+        "docs"
+      ],
+      "namespaces": [
+        "hkh-autopilot",
+        "hkh-autopilot-acceptance"
+      ]
+    },
+    "hkh-workflow": {
+      "repository": "robbertvdzon/hkh-workflow",
+      "directory": "hkh-workflow",
+      "documentation": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "README.md",
+        "docs"
+      ],
+      "namespaces": [
+        "hkh"
+      ]
+    },
+    "invest": {
+      "repository": "robbertvdzon/invest",
+      "directory": "invest",
+      "documentation": [
+        "README.md",
+        "docs"
+      ]
+    },
+    "maceclubheemskerk": {
+      "repository": "robbertvdzon/maceclubheemskerk",
+      "directory": "maceclubheemskerk",
+      "documentation": [
+        "AGENTS.md",
+        "README.md"
+      ],
+      "website": "https://maceclubheemskerk.nl",
+      "namespaces": [
+        "maceclubheemskerk"
+      ]
+    },
+    "personal-news-feed-by-claude-code": {
+      "repository": "robbertvdzon/personal-news-feed-by-claude-code",
+      "directory": "personal-news-feed-by-claude-code",
+      "documentation": [
+        "README.md",
+        "docs"
+      ],
+      "namespaces": [
+        "personal-news-feed"
+      ]
+    },
+    "product-factory": {
+      "repository": "robbertvdzon/product-factory",
+      "directory": "product-factory",
+      "documentation": [
+        "AGENTS.md",
+        "README.md",
+        "docs"
+      ],
+      "namespaces": [
+        "product-factory",
+        "product-factory-acceptance"
+      ]
+    },
+    "pvdd": {
+      "repository": "robbertvdzon/pvdd",
+      "directory": "pvdd",
+      "documentation": [
+        "README.md",
+        "docs"
+      ],
+      "namespaces": [
+        "pvdd",
+        "pvdd-acceptance"
+      ]
+    },
+    "robberts-assistent": {
+      "repository": "robbertvdzon/robberts-assistent",
+      "directory": "robberts-assistent",
+      "documentation": [
+        "CLAUDE.md",
+        "README.md",
+        "docs"
+      ],
+      "website": "https://robberts-assistent.vdzonsoftware.nl",
+      "namespaces": [
+        "robberts-assistent"
+      ]
+    },
+    "robberts-infrastructure": {
+      "repository": "robbertvdzon/robberts-infrastructure",
+      "directory": "robberts-infrastructure",
+      "documentation": [
+        "README.md",
+        "docs"
+      ],
+      "namespaces": [
+        "argocd",
+        "home-assistant",
+        "postgres-production",
+        "postgres-nonproduction",
+        "reloader",
+        "node-metrics",
+        "smb-timemachine"
+      ]
+    },
+    "softwarefactory": {
+      "repository": "robbertvdzon/software-factory",
+      "directory": "softwarefactory",
+      "documentation": [
+        "README.md",
+        "docs"
+      ],
+      "namespaces": [
+        "software-factory"
+      ]
+    },
+    "tc": {
+      "repository": "robbertvdzon/tc",
+      "directory": "tc",
+      "documentation": [
+        "README.md"
+      ]
+    },
+    "telefoonhouder": {
+      "repository": "robbertvdzon/telefoonhouder",
+      "directory": "telefoonhouder",
+      "documentation": []
+    }
+  },
+  "verifiedAt": "2026-12-05"
+}

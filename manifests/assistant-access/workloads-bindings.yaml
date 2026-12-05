@@ -1,0 +1,461 @@
+{
+  "apiVersion": "rbac.authorization.k8s.io/v1",
+  "kind": "RoleBinding",
+  "metadata": {
+    "name": "robberts-assistent-workloads-read",
+    "namespace": "robberts-assistent"
+  },
+  "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "robberts-assistent-workloads-read"
+  },
+  "subjects": [
+    {
+      "kind": "ServiceAccount",
+      "name": "robberts-assistent-backend",
+      "namespace": "robberts-assistent"
+    }
+  ]
+}
+---
+{
+  "apiVersion": "rbac.authorization.k8s.io/v1",
+  "kind": "RoleBinding",
+  "metadata": {
+    "name": "robberts-assistent-workloads-read",
+    "namespace": "agent-runtime"
+  },
+  "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "robberts-assistent-workloads-read"
+  },
+  "subjects": [
+    {
+      "kind": "ServiceAccount",
+      "name": "robberts-assistent-backend",
+      "namespace": "robberts-assistent"
+    }
+  ]
+}
+---
+{
+  "apiVersion": "rbac.authorization.k8s.io/v1",
+  "kind": "RoleBinding",
+  "metadata": {
+    "name": "robberts-assistent-workloads-read",
+    "namespace": "agent-runtime-acceptance"
+  },
+  "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "robberts-assistent-workloads-read"
+  },
+  "subjects": [
+    {
+      "kind": "ServiceAccount",
+      "name": "robberts-assistent-backend",
+      "namespace": "robberts-assistent"
+    }
+  ]
+}
+---
+{
+  "apiVersion": "rbac.authorization.k8s.io/v1",
+  "kind": "RoleBinding",
+  "metadata": {
+    "name": "robberts-assistent-workloads-read",
+    "namespace": "facturatie"
+  },
+  "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "robberts-assistent-workloads-read"
+  },
+  "subjects": [
+    {
+      "kind": "ServiceAccount",
+      "name": "robberts-assistent-backend",
+      "namespace": "robberts-assistent"
+    }
+  ]
+}
+---
+{
+  "apiVersion": "rbac.authorization.k8s.io/v1",
+  "kind": "RoleBinding",
+  "metadata": {
+    "name": "robberts-assistent-workloads-read",
+    "namespace": "hkh"
+  },
+  "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "robberts-assistent-workloads-read"
+  },
+  "subjects": [
+    {
+      "kind": "ServiceAccount",
+      "name": "robberts-assistent-backend",
+      "namespace": "robberts-assistent"
+    }
+  ]
+}
+---
+{
+  "apiVersion": "rbac.authorization.k8s.io/v1",
+  "kind": "RoleBinding",
+  "metadata": {
+    "name": "robberts-assistent-workloads-read",
+    "namespace": "hkh-acceptance"
+  },
+  "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "robberts-assistent-workloads-read"
+  },
+  "subjects": [
+    {
+      "kind": "ServiceAccount",
+      "name": "robberts-assistent-backend",
+      "namespace": "robberts-assistent"
+    }
+  ]
+}
+---
+{
+  "apiVersion": "rbac.authorization.k8s.io/v1",
+  "kind": "RoleBinding",
+  "metadata": {
+    "name": "robberts-assistent-workloads-read",
+    "namespace": "hkh-autopilot"
+  },
+  "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "robberts-assistent-workloads-read"
+  },
+  "subjects": [
+    {
+      "kind": "ServiceAccount",
+      "name": "robberts-assistent-backend",
+      "namespace": "robberts-assistent"
+    }
+  ]
+}
+---
+{
+  "apiVersion": "rbac.authorization.k8s.io/v1",
+  "kind": "RoleBinding",
+  "metadata": {
+    "name": "robberts-assistent-workloads-read",
+    "namespace": "hkh-autopilot-acceptance"
+  },
+  "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "robberts-assistent-workloads-read"
+  },
+  "subjects": [
+    {
+      "kind": "ServiceAccount",
+      "name": "robberts-assistent-backend",
+      "namespace": "robberts-assistent"
+    }
+  ]
+}
+---
+{
+  "apiVersion": "rbac.authorization.k8s.io/v1",
+  "kind": "RoleBinding",
+  "metadata": {
+    "name": "robberts-assistent-workloads-read",
+    "namespace": "home-assistant"
+  },
+  "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "robberts-assistent-workloads-read"
+  },
+  "subjects": [
+    {
+      "kind": "ServiceAccount",
+      "name": "robberts-assistent-backend",
+      "namespace": "robberts-assistent"
+    }
+  ]
+}
+---
+{
+  "apiVersion": "rbac.authorization.k8s.io/v1",
+  "kind": "RoleBinding",
+  "metadata": {
+    "name": "robberts-assistent-workloads-read",
+    "namespace": "maceclubheemskerk"
+  },
+  "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "robberts-assistent-workloads-read"
+  },
+  "subjects": [
+    {
+      "kind": "ServiceAccount",
+      "name": "robberts-assistent-backend",
+      "namespace": "robberts-assistent"
+    }
+  ]
+}
+---
+{
+  "apiVersion": "rbac.authorization.k8s.io/v1",
+  "kind": "RoleBinding",
+  "metadata": {
+    "name": "robberts-assistent-workloads-read",
+    "namespace": "personal-news-feed"
+  },
+  "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "robberts-assistent-workloads-read"
+  },
+  "subjects": [
+    {
+      "kind": "ServiceAccount",
+      "name": "robberts-assistent-backend",
+      "namespace": "robberts-assistent"
+    }
+  ]
+}
+---
+{
+  "apiVersion": "rbac.authorization.k8s.io/v1",
+  "kind": "RoleBinding",
+  "metadata": {
+    "name": "robberts-assistent-workloads-read",
+    "namespace": "product-factory"
+  },
+  "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "robberts-assistent-workloads-read"
+  },
+  "subjects": [
+    {
+      "kind": "ServiceAccount",
+      "name": "robberts-assistent-backend",
+      "namespace": "robberts-assistent"
+    }
+  ]
+}
+---
+{
+  "apiVersion": "rbac.authorization.k8s.io/v1",
+  "kind": "RoleBinding",
+  "metadata": {
+    "name": "robberts-assistent-workloads-read",
+    "namespace": "product-factory-acceptance"
+  },
+  "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "robberts-assistent-workloads-read"
+  },
+  "subjects": [
+    {
+      "kind": "ServiceAccount",
+      "name": "robberts-assistent-backend",
+      "namespace": "robberts-assistent"
+    }
+  ]
+}
+---
+{
+  "apiVersion": "rbac.authorization.k8s.io/v1",
+  "kind": "RoleBinding",
+  "metadata": {
+    "name": "robberts-assistent-workloads-read",
+    "namespace": "pvdd"
+  },
+  "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "robberts-assistent-workloads-read"
+  },
+  "subjects": [
+    {
+      "kind": "ServiceAccount",
+      "name": "robberts-assistent-backend",
+      "namespace": "robberts-assistent"
+    }
+  ]
+}
+---
+{
+  "apiVersion": "rbac.authorization.k8s.io/v1",
+  "kind": "RoleBinding",
+  "metadata": {
+    "name": "robberts-assistent-workloads-read",
+    "namespace": "pvdd-acceptance"
+  },
+  "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "robberts-assistent-workloads-read"
+  },
+  "subjects": [
+    {
+      "kind": "ServiceAccount",
+      "name": "robberts-assistent-backend",
+      "namespace": "robberts-assistent"
+    }
+  ]
+}
+---
+{
+  "apiVersion": "rbac.authorization.k8s.io/v1",
+  "kind": "RoleBinding",
+  "metadata": {
+    "name": "robberts-assistent-workloads-read",
+    "namespace": "software-factory"
+  },
+  "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "robberts-assistent-workloads-read"
+  },
+  "subjects": [
+    {
+      "kind": "ServiceAccount",
+      "name": "robberts-assistent-backend",
+      "namespace": "robberts-assistent"
+    }
+  ]
+}
+---
+{
+  "apiVersion": "rbac.authorization.k8s.io/v1",
+  "kind": "RoleBinding",
+  "metadata": {
+    "name": "robberts-assistent-workloads-read",
+    "namespace": "postgres-production"
+  },
+  "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "robberts-assistent-workloads-read"
+  },
+  "subjects": [
+    {
+      "kind": "ServiceAccount",
+      "name": "robberts-assistent-backend",
+      "namespace": "robberts-assistent"
+    }
+  ]
+}
+---
+{
+  "apiVersion": "rbac.authorization.k8s.io/v1",
+  "kind": "RoleBinding",
+  "metadata": {
+    "name": "robberts-assistent-workloads-read",
+    "namespace": "postgres-nonproduction"
+  },
+  "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "robberts-assistent-workloads-read"
+  },
+  "subjects": [
+    {
+      "kind": "ServiceAccount",
+      "name": "robberts-assistent-backend",
+      "namespace": "robberts-assistent"
+    }
+  ]
+}
+---
+{
+  "apiVersion": "rbac.authorization.k8s.io/v1",
+  "kind": "RoleBinding",
+  "metadata": {
+    "name": "robberts-assistent-workloads-read",
+    "namespace": "argocd"
+  },
+  "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "robberts-assistent-workloads-read"
+  },
+  "subjects": [
+    {
+      "kind": "ServiceAccount",
+      "name": "robberts-assistent-backend",
+      "namespace": "robberts-assistent"
+    }
+  ]
+}
+---
+{
+  "apiVersion": "rbac.authorization.k8s.io/v1",
+  "kind": "RoleBinding",
+  "metadata": {
+    "name": "robberts-assistent-workloads-read",
+    "namespace": "reloader"
+  },
+  "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "robberts-assistent-workloads-read"
+  },
+  "subjects": [
+    {
+      "kind": "ServiceAccount",
+      "name": "robberts-assistent-backend",
+      "namespace": "robberts-assistent"
+    }
+  ]
+}
+---
+{
+  "apiVersion": "rbac.authorization.k8s.io/v1",
+  "kind": "RoleBinding",
+  "metadata": {
+    "name": "robberts-assistent-workloads-read",
+    "namespace": "node-metrics"
+  },
+  "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "robberts-assistent-workloads-read"
+  },
+  "subjects": [
+    {
+      "kind": "ServiceAccount",
+      "name": "robberts-assistent-backend",
+      "namespace": "robberts-assistent"
+    }
+  ]
+}
+---
+{
+  "apiVersion": "rbac.authorization.k8s.io/v1",
+  "kind": "RoleBinding",
+  "metadata": {
+    "name": "robberts-assistent-workloads-read",
+    "namespace": "smb-timemachine"
+  },
+  "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "robberts-assistent-workloads-read"
+  },
+  "subjects": [
+    {
+      "kind": "ServiceAccount",
+      "name": "robberts-assistent-backend",
+      "namespace": "robberts-assistent"
+    }
+  ]
+}

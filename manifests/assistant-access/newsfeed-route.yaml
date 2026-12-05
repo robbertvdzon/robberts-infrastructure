@@ -1,0 +1,16 @@
+# Privé-LAN-route: gewone appauth blijft verplicht; TLS via ingress-CA.
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: assistant-api
+  namespace: personal-news-feed
+spec:
+  host: newsfeed-assistant-api.apps.sno.lab.vdzon.com
+  to:
+    kind: Service
+    name: backend
+  port:
+    targetPort: http
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: None
