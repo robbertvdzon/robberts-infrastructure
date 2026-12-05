@@ -8,3 +8,6 @@ resources:
   - workloads-role.yaml
   - workloads-bindings.yaml
   - namespace-metadata.yaml
+  - facturatie-route.yaml
+  - software-factory-route.yaml
+  - argo-token-rbac.yaml

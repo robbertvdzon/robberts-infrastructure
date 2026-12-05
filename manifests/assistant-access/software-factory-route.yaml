@@ -1,0 +1,16 @@
+# Privé-LAN-TLS; bestaande service-/Google-authenticatie blijft verplicht.
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: assistant-api
+  namespace: software-factory
+spec:
+  host: software-factory-assistant-api.apps.sno.lab.vdzon.com
+  to:
+    kind: Service
+    name: software-factory-backend
+  port:
+    targetPort: http
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: None
