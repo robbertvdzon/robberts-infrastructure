@@ -1,4 +1,4 @@
-# Centrale assistentcatalogus — werk in uitvoering
+# Centrale assistentcatalogus
 
 `projects.json` is de eerste inventaris van de lokale Git-repositories. De
 catalogus is het startpunt voor ChatGPT, robberts-assistent, Codex en Claude:
@@ -7,6 +7,8 @@ Het bestand bevat geen credentials en verleent zelf geen toegangsrechten.
 
 Het actuele ontwerp staat in `robberts-assistent/docs/bediening-en-native-sessies-2026-12-05.md`,
 met de bouw-/aansluitstatus in `docs/directe-mcp-voortgang.md` van die repo.
+De daadwerkelijk uitgevoerde productiecontroles staan in
+[de verificatie van 5 december](../docs/mcp-productieverificatie-2026-12-05.md).
 
 ## Verspreiding
 
@@ -19,8 +21,7 @@ met de bouw-/aansluitstatus in `docs/directe-mcp-voortgang.md` van die repo.
   productieafspraken. `install_root_instructions.py --root ~/git --apply` installeert `AGENTS.md`
   en `CLAUDE.md` alleen als ze ontbreken. Bestaande afwijkende instructies worden nooit overschreven.
 - De rootinstructies zijn op de werklaptop geïnstalleerd. Op de MacBook-server zijn alle zestien
-  catalogusrepositories gekloond of bestaande checkouts ongewijzigd behouden. Installatie van
-  dezelfde roottemplate op de server volgt via dit script; geen secrets of lokale gebruikers-
+  catalogusrepositories gekloond of bestaande checkouts ongewijzigd behouden. Dezelfde roottemplate is ook op de server geïnstalleerd; geen secrets of lokale gebruikers-
   wijzigingen worden tussen computers gekopieerd. Git-main is de gepubliceerde codebasis;
   een lokale on-gecommitte wijziging op een andere laptop is geen gedeelde toestand.
 - Native sessies op de server starten via de zelfstandige mTLS REST-adapter in Agent Runtime
@@ -38,7 +39,8 @@ verder werk aan Desktop Commander te pauzeren.
 De LaunchAgent start na gebruikerslogin, ook na opnieuw opstarten en inloggen.
 Er is geen reboot uitgevoerd en geen garantie voor starten vóór login. FileVault,
 automatisch inloggen en andere beveiligingsinstellingen zijn niet aangepast.
-Agent Runtime en zijn LaunchAgent zijn niet gewijzigd.
+Bij die historische Desktop Commander-installatie zijn Agent Runtime en zijn LaunchAgent niet gewijzigd.
+De afzonderlijke native agentservice is later toegevoegd; zie de productiecontrole van 5 december.
 
 De template in deze map beschrijft de geïnstalleerde configuratie. Vervang
 `__HOME__` voor gebruik. Logbestanden en de plist horen alleen voor de eigenaar
