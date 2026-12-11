@@ -46,7 +46,7 @@ spec:
         # 2. Seed configuration.yaml — ALLEEN als 'ie nog niet bestaat, dus
         #    nooit destructief voor een lopende/handmatig aangepaste config.
         - name: init-config
-          image: ghcr.io/home-assistant/home-assistant:stable
+          image: ghcr.io/home-assistant/home-assistant:2026.12.2
           command:
             - sh
             - -c
@@ -64,7 +64,7 @@ spec:
               mountPath: /seed
       containers:
         - name: home-assistant
-          image: ghcr.io/home-assistant/home-assistant:stable
+          image: ghcr.io/home-assistant/home-assistant:2026.12.2
           ports:
             - containerPort: 8123
               name: http
