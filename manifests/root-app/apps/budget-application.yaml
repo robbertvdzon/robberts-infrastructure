@@ -1,0 +1,34 @@
+# Prod-Application voor budget (huishoudboekje: budgetten, betalingen indelen, meldingen).
+# De deploy-manifesten (met CI-gebumpte image-tags) staan in de budget-repo
+# zelf, zie spec.source hieronder — zelfde patroon als facturatie.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: budget
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/robbertvdzon/budget.git
+    targetRevision: main
+    path: deploy/base
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: budget
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+    managedNamespaceMetadata:
+      labels:
+        argocd.argoproj.io/managed-by: argocd
+    retry:
+      limit: 5
+      backoff:
+        duration: 10s
+        factor: 2
+        maxDuration: 5m
