@@ -14,6 +14,8 @@ De daadwerkelijk uitgevoerde productiecontroles staan in
 
 - Catalogus v2 bevat op 5 december 2026 geverifieerde project-/namespacekoppelingen. Het is
   geen onbeperkte toegangsgrant: echte RBAC en doelappauthenticatie blijven apart.
+- Op 13 december 2026 is `budget` toegevoegd (namespace `budget`, website budget.vdzonsoftware.nl).
+  Die repository is nog niet op de MacBook-server gekloond.
 - `sync_backend.py --check` vergelijkt de volledige backendkopie en de beperkte GitHub-repolijst
   van Software Factory. Zonder `--check` werkt het script beide kopieën bij. Commit wijzigingen
   in de betrokken repositories samen; scripts lezen of schrijven geen credentials.

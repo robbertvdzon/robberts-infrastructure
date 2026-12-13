@@ -36,6 +36,7 @@ spec:
       p, role:robberts-assistent-sync, applications, sync, default/pvdd, allow
       p, role:robberts-assistent-sync, applications, sync, default/software-factory, allow
       p, role:robberts-assistent-sync, applications, sync, default/facturatie, allow
+      p, role:robberts-assistent-sync, applications, sync, default/budget, allow
       p, role:robberts-assistent-sync, applications, sync, default/home-assistant, allow
       p, role:robberts-assistent-sync, applications, sync, default/agent-runtime, allow
       p, role:robberts-assistent-sync, applications, sync, default/hkh-acceptance, allow

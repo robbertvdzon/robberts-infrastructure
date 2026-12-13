@@ -23,6 +23,17 @@
         "README.md"
       ]
     },
+    "budget": {
+      "repository": "robbertvdzon/budget",
+      "directory": "budget",
+      "documentation": [
+        "README.md"
+      ],
+      "website": "https://budget.vdzonsoftware.nl",
+      "namespaces": [
+        "budget"
+      ]
+    },
     "facturatie": {
       "repository": "robbertvdzon/facturatie",
       "directory": "facturatie",
